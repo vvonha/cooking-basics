@@ -1,71 +1,147 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cooking Basics: Learn to Cook in 2026</title>
-<meta name="description" content="Essential cooking skills every beginner needs. Simple recipes and techniques.">
-<style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:-apple-system,sans-serif;line-height:1.7;max-width:850px;margin:0 auto;padding:20px;background:#fff8e7}h1{color:#d35400;margin-bottom:15px}h2{color:#e67e22;margin:25px 0 12px}.card{background:#fff;padding:18px;border-radius:10px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,0.08)}.recipe{background:#ffeaa7;padding:15px;border-radius:8px;margin:15px 0}.cta{background:#d35400;color:#fff;padding:20px;border-radius:10px;text-align:center;margin:25px 0}.cta a{color:#fff}ul{margin:10px 0 10px 20px}</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cooking Fundamentals - Master Your Kitchen</title>
+    <meta name="description" content="Learn essential cooking skills. From knife techniques to flavor building — become confident in the kitchen.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{--primary:#f97316;--primary-dark:#ea580c;--bg:#0f0b08;--card:#1a1410;--text:#ffffff;--text-muted:#94a3b8;--accent:#fb923c;--gradient:linear-gradient(135deg,#f97316 0%,#fb923c 50%,#fdba74 100%)}
+        body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+        .container{max-width:1200px;margin:0 auto;padding:0 24px}
+        .hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden}
+        .hero::before{content:'';position:absolute;width:600px;height:600px;background:var(--gradient);filter:blur(120px);opacity:0.2;top:-200px;right:-200px;border-radius:50%;animation:float 8s ease-in-out infinite}
+        .hero::after{content:'';position:absolute;width:400px;height:400px;background:linear-gradient(135deg,#fb923c,#f97316);filter:blur(100px);opacity:0.15;bottom:-100px;left:-100px;border-radius:50%;animation:float 6s ease-in-out infinite reverse}
+        @keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,30px)}}
+        .hero-content{position:relative;z-index:1;text-align:center;padding:80px 0}
+        .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(249,115,22,0.2);border:1px solid rgba(249,115,22,0.3);padding:10px 20px;border-radius:50px;font-size:0.9rem;font-weight:600;margin-bottom:32px;backdrop-filter:blur(10px)}
+        .badge-dot{width:8px;height:8px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite}
+        @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+        h1{font-size:clamp(3rem,8vw,5.5rem);font-weight:900;line-height:1.05;margin-bottom:24px;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .hero p{font-size:1.4rem;color:var(--text-muted);max-width:600px;margin:0 auto 40px}
+        .cta-group{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+        .btn{padding:18px 36px;border-radius:12px;font-weight:700;font-size:1.1rem;text-decoration:none;transition:all 0.3s ease;display:inline-flex;align-items:center;gap:10px}
+        .btn-primary{background:var(--gradient);color:white;box-shadow:0 4px 30px rgba(249,115,22,0.4)}
+        .btn-primary:hover{transform:translateY(-3px);box-shadow:0 8px 40px rgba(249,115,22,0.5)}
+        .btn-secondary{background:rgba(255,255,255,0.05);color:white;border:1px solid rgba(255,255,255,0.1)}
+        .btn-secondary:hover{background:rgba(255,255,255,0.1)}
+        .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px;padding:80px 0;border-top:1px solid rgba(255,255,255,0.05);border-bottom:1px solid rgba(255,255,255,0.05)}
+        .stat{text-align:center}
+        .stat-value{font-size:3.5rem;font-weight:900;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        .stat-label{color:var(--text-muted);margin-top:8px;font-size:1rem}
+        section{padding:100px 0}
+        .section-header{text-align:center;margin-bottom:64px}
+        .section-header h2{font-size:clamp(2rem,4vw,3rem);font-weight:800;margin-bottom:16px}
+        .section-header p{color:var(--text-muted);font-size:1.2rem;max-width:600px;margin:0 auto}
+        .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:24px}
+        .card{background:var(--card);border-radius:24px;padding:40px;border:1px solid rgba(255,255,255,0.05);transition:all 0.4s ease;position:relative;overflow:hidden}
+        .card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gradient);opacity:0;transition:opacity 0.3s}
+        .card:hover{transform:translateY(-8px);border-color:rgba(249,115,22,0.3)}
+        .card:hover::before{opacity:1}
+        .card-icon{width:64px;height:64px;background:rgba(249,115,22,0.15);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin-bottom:24px}
+        .card h3{font-size:1.5rem;font-weight:700;margin-bottom:12px}
+        .card p{color:var(--text-muted);font-size:1rem;line-height:1.7}
+        .card-tag{display:inline-block;background:rgba(251,146,60,0.15);color:var(--accent);padding:6px 14px;border-radius:8px;font-size:0.85rem;font-weight:600;margin-top:20px}
+        .cta-section{background:var(--card);border-radius:32px;padding:80px 40px;text-align:center;position:relative;overflow:hidden;margin:60px 0}
+        .cta-section::before{content:'';position:absolute;inset:0;background:var(--gradient);opacity:0.1}
+        .cta-section h2{font-size:2.5rem;font-weight:800;margin-bottom:16px;position:relative}
+        .cta-section p{color:var(--text-muted);margin-bottom:32px;font-size:1.2rem;position:relative}
+        footer{padding:40px 0;text-align:center;color:var(--text-muted);border-top:1px solid rgba(255,255,255,0.05)}
+        footer a{color:var(--accent);text-decoration:none}
+        @media(max-width:768px){.hero-content{padding:60px 0}h1{font-size:2.5rem}.cards{grid-template-columns:1fr}.cta-section{padding:60px 24px}}
+    </style>
 </head>
 <body>
-<h1>🍳 Cooking Basics for Beginners</h1>
-
-<h2>🔪 Essential Skills</h2>
-<div class="card"><strong>1. Knife Skills</strong><br>Learn to dice, mince, and julienne. Keep your fingers curled.</div>
-<div class="card"><strong>2. Heat Control</strong><br>Low for simmering, medium for sautéing, high for searing.</div>
-<div class="card"><strong>3. Seasoning</strong><br>Salt enhances flavor. Add it in layers, taste as you go.</div>
-<div class="card"><strong>4. Timing</strong><br>Start with longest-cooking items first.</div>
-<div class="card"><strong>5. Mise en Place</strong><br>Prep all ingredients before you start cooking.</div>
-
-<h2>🥘 5 Recipes Every Beginner Should Know</h2>
-<div class="recipe">
-<strong>1. Scrambled Eggs</strong><br>
-Low heat, constant stirring, remove before fully set. Add butter for creaminess.
-</div>
-<div class="recipe">
-<strong>2. Pasta with Garlic Oil</strong><br>
-Cook pasta. Sauté garlic in olive oil. Toss together. Add parmesan.
-</div>
-<div class="recipe">
-<strong>3. Stir-Fry</strong><br>
-High heat, cut ingredients same size, cook meat first, then veggies. Add sauce last.
-</div>
-<div class="recipe">
-<strong>4. Rice</strong><br>
-1:2 ratio (rice to water). Bring to boil, reduce to low, cover 18 min. Don't lift lid.
-</div>
-<div class="recipe">
-<strong>5. Pan-Seared Chicken</strong><br>
-Pat dry, season well, hot pan with oil, don't move it until golden. 6 min per side.
-</div>
-
-<h2>🧂 Pantry Essentials</h2>
-<div class="card">
-<ul>
-<li>Salt & black pepper</li>
-<li>Olive oil & vegetable oil</li>
-<li>Garlic & onions</li>
-<li>Soy sauce</li>
-<li>Chicken/vegetable broth</li>
-<li>Canned tomatoes</li>
-<li>Pasta & rice</li>
-<li>Eggs</li>
-<li>Butter</li>
-<li>Lemons</li>
-</ul>
-</div>
-
-<h2>🚫 Common Mistakes</h2>
-<div class="card">
-<ul>
-<li>Overcrowding the pan (food steams instead of browns)</li>
-<li>Not preheating (leads to uneven cooking)</li>
-<li>Moving food too much (let it develop crust)</li>
-<li>Underseasoning (taste and adjust)</li>
-<li>Cutting into meat to check doneness (use a thermometer)</li>
-</ul>
-</div>
-
-<div class="cta"><p>More tips: <a href="https://t.me/vvonha">t.me/vvonha</a></p></div>
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="badge"><span class="badge-dot"></span>Cook Like a Chef</div>
+                <h1>Cooking<br>Fundamentals</h1>
+                <p>Master essential kitchen skills. From knife techniques to flavor building — become confident creating delicious meals from scratch.</p>
+                <div class="cta-group">
+                    <a href="#skills" class="btn btn-primary">Start Cooking →</a>
+                    <a href="https://t.me/vvonha" class="btn btn-secondary">📢 Join Community</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="container">
+        <div class="stats">
+            <div class="stat"><div class="stat-value">5x</div><div class="stat-label">Cheaper than eating out</div></div>
+            <div class="stat"><div class="stat-value">80%</div><div class="stat-label">Healthier meals</div></div>
+            <div class="stat"><div class="stat-value">30min</div><div class="stat-label">Average meal time</div></div>
+            <div class="stat"><div class="stat-value">∞</div><div class="stat-label">Recipes unlocked</div></div>
+        </div>
+    </div>
+    <section id="skills">
+        <div class="container">
+            <div class="section-header">
+                <h2>Essential Kitchen Skills</h2>
+                <p>Master these fundamentals and you can cook anything. Technique beats recipes every time.</p>
+            </div>
+            <div class="cards">
+                <div class="card">
+                    <div class="card-icon">🔪</div>
+                    <h3>Knife Skills</h3>
+                    <p>Learn the claw grip and rock motion. Dice, mince, julienne, chiffonade. A sharp knife is safer than a dull one. Practice with onions — they're cheap and forgiving.</p>
+                    <span class="card-tag">🎯 Foundation</span>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🔥</div>
+                    <h3>Heat Control</h3>
+                    <p>High heat for searing, medium for sautéing, low for simmering. Learn when to use which. Preheating pans properly changes everything. Patience is a skill.</p>
+                    <span class="card-tag">⚡ Technique</span>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🧂</div>
+                    <h3>Seasoning Basics</h3>
+                    <p>Salt enhances, acid brightens, fat carries flavor, heat transforms. Season in layers, not all at the end. Taste constantly. Your tongue is your best tool.</p>
+                    <span class="card-tag">✨ Flavor</span>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🥘</div>
+                    <h3>The Sauté Method</h3>
+                    <p>Hot pan, cold oil, don't overcrowd. Let food develop color before flipping. Fond (brown bits) = flavor. Deglaze with wine or stock. Master this, master cooking.</p>
+                    <span class="card-tag">🍳 Method</span>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📖</div>
+                    <h3>Reading Recipes</h3>
+                    <p>Read fully before starting. Mise en place (prep everything first). Understand why each step matters. Once you get the "why," you can improvise forever.</p>
+                    <span class="card-tag">📚 Knowledge</span>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🌡️</div>
+                    <h3>Temperature Awareness</h3>
+                    <p>Use a meat thermometer. Chicken: 165°F. Steak medium-rare: 130°F. Bread: 190°F internal. Guessing = gambling. Thermometers = consistency.</p>
+                    <span class="card-tag">🎯 Precision</span>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🍲</div>
+                    <h3>Building Flavors</h3>
+                    <p>Aromatics first (onion, garlic, ginger). Toast spices in oil. Add liquids. Layer umami (soy sauce, fish sauce, parmesan). Complexity comes from layering.</p>
+                    <span class="card-tag">🏗️ Depth</span>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🧹</div>
+                    <h3>Clean As You Go</h3>
+                    <p>Wash while cooking. Empty sink before starting. Organized station = calm cooking. Pro kitchens are clean kitchens. Chaos creates mistakes.</p>
+                    <span class="card-tag">🧠 Mindset</span>
+                </div>
+            </div>
+            <div class="cta-section">
+                <h2>Level Up Your Cooking</h2>
+                <p>Join our community for recipes, technique videos, and cooking inspiration.</p>
+                <a href="https://t.me/vvonha" class="btn btn-primary">📢 Join Free Channel</a>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <div class="container">
+            <p>© 2026 <a href="https://t.me/vvonha">@vvonha</a> • More guides at vvonha.github.io</p>
+        </div>
+    </footer>
 </body>
 </html>
